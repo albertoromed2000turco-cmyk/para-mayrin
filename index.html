@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mayrin ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to top, #000000, #330000);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* INICIO */
+#inicio {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    cursor: pointer;
+    text-align: center;
+}
+
+#inicio h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3rem;
+}
+
+/* SECCIONES */
+.seccion {
+    display: none;
+    padding: 40px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.mostrar {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CORAZONES */
+.corazon {
+    position: fixed;
+    bottom: -10px;
+    animation: subir 8s linear forwards;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* BOTONES */
+button {
+    background: #ff4d6d;
+    border: none;
+    padding: 15px 25px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 10px;
+    color: white;
+}
+
+/* POPUP */
+#popup {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+#popup div {
+    background: #111;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* TEXTO CARTA */
+#carta {
+    max-width: 600px;
+    margin: auto;
+    white-space: pre-line;
+    font-size: 1.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" src="tu_cancion.mp3"></audio>
+
+<div id="inicio" onclick="iniciar(event)">
+    <h1>Mayrin ❤️</h1>
+    <p>Tengo algo especial para ti...</p>
+    <p>(Tócame)</p>
+</div>
+
+<div class="seccion" id="seccion1">
+    <h2>Nuestra historia ❤️</h2>
+    <p id="carta"></p>
+</div>
+
+<div class="seccion" id="seccion2">
+    <h2>Nuestros momentos 💖</h2>
+    <video width="320" controls>
+        <source src="tu_video.mp4" type="video/mp4">
+    </video>
+</div>
+
+<div class="seccion" id="seccion3">
+    <h2>🧸</h2>
+    <p>A veces puedo ser gruñón 😠...</p>
+    <p>pero contigo soy el más feliz ❤️</p>
+    <button onclick="mostrarFinal(event)">Tócame 💖</button>
+</div>
+
+<div class="seccion" id="seccion4">
+    <h2>1 mes contigo ❤️</h2>
+    <p>Mayrin, este mes ha sido increíble...</p>
+    <p>y quiero que sean muchos más a tu lado 💖</p>
+    <button onclick="abrirPopup()">Tengo una pregunta...</button>
+</div>
+
+<div id="popup">
+    <div>
+        <h2>¿Te gustaría seguir siendo mi novia? ❤️</h2>
+        <button onclick="respuestaSi()">Sí 😍</button>
+        <button id="noBtn">No 😠</button>
+    </div>
+</div>
+
+<script>
+// TEXTO PERSONALIZADO
+const texto = `Mayrin...
+
+Holaa mi polola, que emoción cumplir nuestro primer mes juntos, aún recuerdo muy bien la primera vez que nos vimos, se que no son de tus momentos que quisieras recordar, debido a la forma en que terminaste en la fiesta, pero viéndole el lado positivo ese día nos fue la primera vez que te vi, baile contigo e incluso bromeamos. 
+
+Me di cuenta que eras especial porque cuando te vi mal , algo me dijo me que acercara a ti a cuidarte y tratar de ayudarte a pasar ese mal momento, prácticamente te abracé en todo momento y literal no te solté hasta que te fui a dejar.
+
+Después de eso tuvimos un tiempo distanciados, pero por cosas del destino me volviste a mandar mensaje por instagram, aún recuerdo que lo borraste jajs, pero ve acabamos tirando de loca a mi hermana jaja, fue muy buena la conexión que te termine pidiendo tu WhatsApp, y ve hasta a dónde llegamos, nos tirábamos ondas sin saber que eso tendría un efecto positivo en nosotros, recuerdo cómo me presumidas tus comidas y yo te decía que me invitaras y tú respondías que fuera, como me ofrecí a ser tu modelo paras las pestañas con tal de estar contigo, cuando nos divorciamos por la fiesta que te dije no iba a ir pero si termine yendo, como prácticamente nos estábamos presentado el uno al otro, me gusta revivir los momentos en los cuales te decía que eras una niña muy tierna, muy atenta, de buen corazón, prácticamente me hacías sentir amado.
+
+Obviamente tu tambien me decías cosas muy tiernas como, que te gustaba hablar con tu amado, te la pasabas bien conmigo, que te daba pena verme pero hacías tu luchita, que un día me ibas a llegar a cocinar y que era muy detallista contigo a pesar de que aún no nos veíamos.
+
+Creo que por eso fue que llegamos a encajar muy rápido, revisando y leyendo todo nuestro chat acabé nuevamente enamorado de ti, algo que te resalté cuando nos estábamos conociendo fue que contigo me siento vulnerable , me siento muy feliz a tal grado de olvidarme de todos los problemas.
+Me hacías reír mucho recuerdo la parte de boxear kid, aún no lo olvido, y me dijiste al parecer ya estabas enamorada me dijiste jiji.
+
+Recuerdo nuestra primera cita, el sábado del carnaval, que por pena no te hablé al inicio, pero ya después agarre valor y te hablé y fue muy hermoso la verdad. De ese día recuerdo que fue nuestro primer beso, créeme ese día llegué a mi casa suspirando me sentí emocionado, y también no se me olvida nuestra primera foto juntos.
+
+Cuando te dedique la foto de la lunaa diciéndote  "No necesito primeterte la luna , porque contigo todo brilla últimamente.
+
+Cuando te puse de dónde fondo de pantalla en mi play , moriste de la emoción y ternura, cada día estoy más contengo contigo. Esa parte me enamoró más de tiii.
+
+La segunda cita fue cuando te equivocaste de campo y acabaste en oaxaca jaja, ese día tenía la emoción de que vinieras y al verte llegar al me dio una emoción y luego más con el detalle del Powerade sentí que era un sueño que alguien llegará con ese detalle para mí, ese día fuimos a comer y todo normal, ya después vinieron las retas en el play, y de ahí conociste a tu ojito y al de hielo, fue increíble.
+
+En la tercer cita si fue algo más informal porque ese día si llegué de sorpresa , alguien me avisó que estabas pasando un mal día, así que llegue yo a tratar de encontentarte, ese día me quebré cuando vi tus ojos llenos de lágrimas, así que procedi a darte un chocolate y un boingo de mango. Por la tarde me dijiste que en verdad te había gustado y que alegre tu día , tlj que ese día dije wow cuánto quiero a esa damitaa nt.
+
+La cuarta cita fue la vez de cine, fue increíble compartir una película contigo, el erupto de la chava jaja, en pocas palabras estuvo genial ese día, porque te regale a capibara y la cadenita y recuerdo que te puse en un papel que si querías ser mi novia, así se podría decir que el 14 de marzo de 2026 nunca se olvidará.
+
+La cuarta cita fue en el Soraya, fue genia la verdad platicamos y nos entendimos como si ya lleváramos meses de relación fue una conexión muy bonita la verdad, ver los animales hacer bromas y ahí descubrí que no te gustaban las gomitas azul y amarillas como las que nos dieron en las hamburguesas de ayer. Recuerdo que te hice un detalle en el cual te expresaba cuánto te quiero, 10 razones por las cuales me encantas y pregunta de millón denwue si querías ser mi novia formalmente, ya que cuando le dabas que no, no te dejaba así que si o si le tenías que poner que sii jaja.
+
+La quinta cita si no me la esperaba , fue cuando caíste de sorpresa a mi casa , ese día  fue el mejor te todos , porque pude tenerte recostada de mi pecho viendo una película escuchando tu respiración fue algo muy bonito la verdad, pude abrazarte, oler tu cabello, escucharte dormir por 5 minutos, fue increíble. Luego esto no te lo dije pero dejaste tu aroma en mi almohada, y yo de chin ya la extrañooo.
+
+Ya después vino la pelea pero no pelea de nosotros, cuando te alejaste 3 días, cuando te di el girasol y la carta del osito cariñoso.
+
+La sexta cita fue al día siguiente cuando fuimos a comer tacos y charlamos al respecto sobre lo sucedido, ahí ya comenzaba a comprenderte más.
+
+La séptima cita o no cita fue en la fiesta de Megan cuando pecamos comiendo carne asada en sábado santo jaja, cuando descubriste de dónde sacó Megan lo agresiva, y pues si en general la pasamos bien, pudimos aclarar unos detalles.
+
+La octava cita pues fue la de la hamburguesa, cuando me dijiste que tenías hambre y quería comer , así que dije va,  vamos.
+La verdad al final del día si me entró el sentimiento por los tiempos de como le íbamos hacer ahora que voy a trabajar, por eso sí venía como triste en el camino a tu casa, pero siento que me despedí como los grandes nt que te abracé y recordé que si te quiero en mucho en verdad.
+
+Bueno el motivo de todo esto y la forma por la cual retome citas y momentos es para que tengas presente todo lo bueno de nuestra relación, a veces la diferencia de edades pesa porque las mentalidades son muy diferentes, pero eso no quiere decir que no podamos ser un gran equipo, salir adelante juntos, entonces es por eso que por motivo de nuestro primer mes, quisiera recordarte el cuánto te quiero cuánto cariño que tengo y al volver a leer todo nuestro chat porque lo tuve que volver a hacer pude darme cuenta que el motivo por el cual nos enamoramos rápido del otro fue la honestidad, la forma de decir las cosas, uno se sentiría bien hablando con el otro y más que nada el saber que uno está ahí para el otro.
+
+Sé que hemos tenido como que ciertos momentos que dices qué difícil no, pero es normal no todo es perfecto siempre habrá momentos difíciles, no sé peleas pero quiero importante es la resolución juntos, entonces no sientas que no te quiero por tu carácter, que yo no sienta que no me quieres por algún defecto que yo tenga porque yo no soy perfecto, yo también la voy a llegar a regar pero es parte de, así que ten en cuenta que tanto yo estoy enamorado de tus virtudes y de tus defectos yo te estoy aceptando tal cual eres así tú digas que tienes un carácter que no que ni tú misma te aguantas, yo te estoy aceptando así porque te quiero así que tranquila en esa parte, jamás sientas que estás sola en la relación, cuentas conmigo con confianza nt.
+Recuerda que el primer mes es asentamiento es para conocer uno del otro, es la tapa de aprendizaje prácticamente así que tranquila.
+
+Pero ahora sí para finalizar quería decirte que muchas gracias por permitirme estar contigo, me considero bien afortunado al tenerte aquí conmigo al sentir tu cariño, que regales besitos abrazos, y momentos llenos de diversión a tu lado, feliz primer mes mi amorts.❤️`;
+
+let i = 0;
+function escribir() {
+    if (i < texto.length) {
+        document.getElementById("carta").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 40);
+    }
+}
+
+// MOSTRAR SECCIÓN
+function mostrar(id) {
+    let sec = document.getElementById(id);
+    sec.classList.add("mostrar");
+}
+
+// INICIAR
+function iniciar(e) {
+    crearExplosion(e);
+    document.getElementById("inicio").style.display = "none";
+    mostrar("seccion1");
+    document.getElementById("musica").play();
+    escribir();
+    lluviaCorazones();
+
+    setTimeout(() => mostrar("seccion2"), 8000);
+    setTimeout(() => mostrar("seccion3"), 14000);
+}
+
+// FINAL
+function mostrarFinal(e) {
+    crearExplosion(e);
+    mostrar("seccion4");
+}
+
+// POPUP
+function abrirPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+// BOTÓN NO ESCAPA 😏
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * 300 + "px";
+    noBtn.style.left = Math.random() * 300 + "px";
+});
+
+// RESPUESTA
+function respuestaSi() {
+    alert("Sabía que dirías que sí 😍❤️ Te amo Mayrin 💖");
+}
+
+// LLUVIA DE CORAZONES
+function lluviaCorazones() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.className = "corazon";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+    }, 200);
+}
+
+// EXPLOSIÓN DE CORAZONES 💥
+function crearExplosion(e) {
+    for (let i = 0; i < 25; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.style.position = "fixed";
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+        heart.style.fontSize = "20px";
+
+        let x = (Math.random() - 0.5) * 200;
+        let y = (Math.random() - 0.5) * 200;
+
+        heart.animate([
+            { transform: "translate(0,0)", opacity: 1 },
+            { transform: `translate(${x}px, ${y}px)`, opacity: 0 }
+        ], {
+            duration: 800
+        });
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 800);
+    }
+}
+</script>
+
+</body>
+</html>
